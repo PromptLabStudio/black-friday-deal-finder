@@ -1,0 +1,182 @@
+/* Deal Radar: a dark "midnight sale" board. Amber for prices, green for
+   the deepest cuts, one card per deal. No web fonts, no images, no network:
+   everything is local CSS, so the first load is tiny. */
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0d1220;
+  color: #e8ecf4;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+a { color: #ffcf5c; }
+a:hover { color: #ffd97a; }
+
+.site-head {
+  padding: 18px 20px 10px;
+  border-bottom: 3px solid #ffb020;
+  background: #111831;
+}
+.brand {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #ffb020;
+  text-decoration: none;
+}
+.tagline { margin: 4px 0 8px; color: #aab4cc; font-size: 14px; }
+main { max-width: 1180px; margin: 0 auto; padding: 0 16px 32px; }
+footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 16px 28px;
+  border-top: 1px solid #2a3350;
+  color: #8d97b3;
+  font-size: 13px;
+}
+
+.hero { padding: 12px 4px 4px; }
+.kicker { color: #ffb020; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; font-size: 12px; margin: 0 0 4px; }
+.hero h2 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; }
+.lede { margin: 0 0 8px; color: #c6cede; max-width: 760px; }
+.top-pick {
+  display: inline-block;
+  background: #1a2340;
+  border: 1px solid #33406b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.controls { margin: 10px 0 4px; }
+.controls input[type="search"] {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #33406b;
+  background: #141b31;
+  color: #e8ecf4;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #33406b;
+  background: #141b31;
+  color: #c6cede;
+  cursor: pointer;
+  font-size: 13px;
+}
+.chip.on { background: #ffb020; border-color: #ffb020; color: #161006; font-weight: 700; }
+.selects { display: flex; flex-wrap: wrap; gap: 14px; }
+.selects label { font-size: 13px; color: #aab4cc; display: flex; flex-direction: column; gap: 4px; }
+.selects select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #33406b;
+  background: #141b31;
+  color: #e8ecf4;
+  font-size: 14px;
+}
+.count { color: #8d97b3; font-size: 13px; margin: 12px 0 4px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+.card {
+  background: #151d36;
+  border: 1px solid #2a3350;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+}
+.card-top { display: flex; justify-content: space-between; gap: 8px; }
+.store {
+  background: #ffb020;
+  color: #161006;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.cat { color: #8d97b3; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.card h3 { margin: 8px 0 6px; font-size: 17px; line-height: 1.3; }
+.card h3 a { color: #e8ecf4; text-decoration: none; }
+.card h3 a:hover { color: #ffcf5c; }
+.prices { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.sale { font-size: 28px; font-weight: 800; color: #ffb020; }
+.prices.big .sale { font-size: 40px; }
+.was { color: #8d97b3; text-decoration: line-through; font-size: 16px; }
+.pct {
+  background: #1d7a4a;
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.save { margin: 6px 0 4px; color: #9fe8bd; font-size: 14px; font-weight: 600; }
+.verdict {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 6px 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.v-huge { background: #0e5c33; color: #b8f5d0; }
+.v-big { background: #1d7a4a; color: #d8ffe9; }
+.v-strong { background: #14532d; color: #c9f7d4; border: 1px solid #2c8a52; }
+.v-solid { background: #1f2c4d; color: #bcd0ff; border: 1px solid #3a4a7d; }
+.v-routine { background: transparent; color: #c9a86a; border: 1px dashed #8a6d3b; }
+.checked { color: #8d97b3; font-size: 12px; margin: 4px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.buy {
+  margin-top: auto;
+  display: inline-block;
+  text-align: center;
+  background: #ffb020;
+  color: #161006;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+.buy:hover { background: #ffc53d; color: #161006; }
+.big-buy { font-size: 17px; padding: 12px 18px; margin-top: 14px; }
+.empty { color: #c6cede; padding: 30px 4px; font-size: 16px; }
+
+.back { margin: 18px 0 4px; }
+.detail {
+  background: #151d36;
+  border: 1px solid #2a3350;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.detail h2 { margin: 12px 0 10px; font-size: 26px; line-height: 1.25; }
+.verdict-note { color: #c6cede; margin: 4px 0 8px; }
+.compare h3 { margin: 6px 0 10px; font-size: 19px; }
+.compare table { width: 100%; border-collapse: collapse; background: #151d36; border-radius: 8px; overflow: hidden; }
+.compare th, .compare td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #2a3350; font-size: 14px; }
+.compare th { color: #8d97b3; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.compare tr.here td { background: #1a2340; font-weight: 700; }
+.compare-note { color: #8d97b3; font-size: 13px; }
+
+@media (max-width: 640px) {
+  .hero h2 { font-size: 24px; }
+  .brand { font-size: 22px; }
+  .grid { grid-template-columns: 1fr; }
+  .sale { font-size: 24px; }
+  .prices.big .sale { font-size: 32px; }
+  .detail h2 { font-size: 21px; }
+  .selects { flex-direction: column; }
+  .selects label { width: 100%; }
+}
